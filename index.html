@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Swapin — Guía presencial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sage:      #4A7C59;
+  --sage-l:    #6FAA7B;
+  --sage-pale: #C8DEC0;
+  --clay:      #C7603A;
+  --clay-l:    #E8896A;
+  --sand:      #F2E8D9;
+  --sand-d:    #E0CFBA;
+  --ink:       #1C2B1E;
+  --white:     #FAFAF7;
+  --muted:     #7A8A7C;
+  --border:    #E4D9C8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.tb-left { display: flex; align-items: center; gap: 12px; }
+.tb-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -.5px;
+}
+.tb-logo span { color: var(--sage); }
+.tb-sep { width: 1px; height: 16px; background: var(--border); }
+.tb-tag {
+  font-size: 11px; color: var(--muted); font-weight: 400;
+  letter-spacing: .04em;
+}
+.tb-count {
+  font-size: 11px; color: var(--muted);
+  background: var(--sand);
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--ink);
+  padding: 24px 20px 20px;
+  position: relative; overflow: hidden;
+}
+.header::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 90% 50%, rgba(74,124,89,.18) 0%, transparent 65%);
+}
+.header-inner { position: relative; z-index: 1; }
+.header-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px; font-weight: 800; color: white; line-height: 1.2;
+  margin-bottom: 6px;
+}
+.header-title em { font-style: normal; color: var(--clay-l); }
+.header-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.header-pill {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px; padding: 4px 10px;
+  font-size: 10px; color: rgba(255,255,255,.5);
+}
+
+/* ── ENTREVISTADO ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin: 14px 14px 0;
+  overflow: hidden;
+}
+.card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card-head-icon {
+  width: 24px; height: 24px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0;
+}
+.ch-sage { background: var(--sage-pale); }
+.ch-clay { background: #fde8e0; }
+.ch-sand { background: var(--sand); }
+.ch-yellow { background: #fef3c0; }
+.card-head-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--ink);
+}
+.card-head-sub { font-size: 11px; color: var(--muted); margin-left: auto; }
+
+/* ── FIELDS GRID ── */
+.fields { padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { }
+.field.full { grid-column: span 2; }
+.field-label { font-size: 10px; color: var(--muted); margin-bottom: 5px; letter-spacing: .05em; font-weight: 500; }
+.field-input {
+  width: 100%;
+  background: var(--sand);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--ink); outline: none;
+  transition: border-color .18s;
+}
+.field-input:focus { border-color: var(--sage); background: var(--white); }
+.field-input::placeholder { color: var(--muted); }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chip {
+  background: var(--sand);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px; color: var(--muted);
+  cursor: pointer; user-select: none;
+  transition: all .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip:hover { border-color: var(--sage-l); color: var(--sage); }
+.chip.on { background: var(--sage-pale); border-color: var(--sage); color: var(--sage); font-weight: 500; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  display: flex; align-items: center; gap: 8px;
+  padding: 18px 14px 6px;
+}
+.sl-line { flex: 1; height: 1px; background: var(--border); }
+.sl-text {
+  font-size: 10px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; white-space: nowrap; padding: 0 2px;
+}
+.sl-sage { color: var(--sage); }
+.sl-clay { color: var(--clay); }
+.sl-ink  { color: var(--ink); }
+.sl-warn { color: #b08000; }
+
+/* ── QUESTION CARD ── */
+.qcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin: 8px 14px 0;
+  overflow: hidden;
+}
+.qcard-top {
+  padding: 14px 16px 10px;
+}
+.qcard-num {
+  font-size: 9px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--clay); margin-bottom: 4px;
+}
+.qcard-q {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3;
+}
+
+/* tip */
+.tip {
+  background: #eef4f7;
+  border-left: 3px solid #6aabcc;
+  padding: 9px 14px;
+  font-size: 12px; color: #3a6a82; line-height: 1.5; font-weight: 300;
+}
+.tip strong { font-weight: 500; color: #2a5a72; }
+
+/* probes */
+.probes { padding: 10px 16px; display: flex; flex-direction: column; gap: 5px; }
+.probe {
+  display: flex; align-items: flex-start; gap: 7px;
+  font-size: 12px; color: var(--muted); line-height: 1.4; font-weight: 300;
+}
+.probe-arr { color: var(--clay-l); flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+
+/* notes */
+.notes { padding: 8px 16px 14px; }
+.notes-lbl {
+  font-size: 10px; color: var(--muted); margin-bottom: 5px;
+  letter-spacing: .06em; display: flex; align-items: center; gap: 4px;
+}
+.notes-ta {
+  width: 100%; min-height: 72px;
+  background: var(--sand);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--ink); outline: none;
+  resize: none; line-height: 1.55;
+  transition: border-color .18s;
+}
+.notes-ta:focus { border-color: var(--sage); background: var(--white); }
+.notes-ta::placeholder { color: #b0bdb2; font-style: italic; }
+
+/* scale */
+.scale { padding: 10px 16px 14px; }
+.scale-row { display: flex; gap: 6px; }
+.scale-btn {
+  flex: 1; height: 40px;
+  background: var(--sand);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--muted);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .15s; -webkit-tap-highlight-color: transparent;
+}
+.scale-btn:hover { border-color: var(--sage-l); color: var(--sage); }
+.scale-btn.on { background: var(--sage); border-color: var(--sage); color: white; }
+.scale-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); padding: 4px 2px 0; }
+
+/* ── CONCEPTO CARD ── */
+.concepto {
+  background: var(--ink);
+  border-radius: 16px;
+  margin: 8px 14px 0;
+  overflow: hidden;
+}
+.concepto-bar {
+  background: var(--sage);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.concepto-bar-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px; font-weight: 700; color: white;
+  display: flex; align-items: center; gap: 6px;
+}
+.concepto-toggle {
+  background: rgba(255,255,255,.2); color: white;
+  border-radius: 6px; padding: 4px 12px;
+  font-size: 11px; cursor: pointer; font-weight: 500;
+}
+.concepto-body { padding: 18px; display: none; }
+.concepto-body.open { display: block; }
+.c-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px; font-weight: 800; letter-spacing: -1px;
+  color: white; margin-bottom: 4px;
+}
+.c-logo span { color: var(--sage-l); }
+.c-tag { font-size: 12px; color: rgba(255,255,255,.4); font-style: italic; margin-bottom: 14px; }
+.c-feat {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4;
+  font-weight: 300; margin-bottom: 8px;
+}
+.c-dot { width: 5px; height: 5px; background: var(--clay-l); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+/* ── OBSERVACIONES ── */
+.obs {
+  background: #fffbeb;
+  border: 1px solid #f0d060;
+  border-radius: 16px;
+  margin: 8px 14px 0;
+  padding: 14px 16px;
+}
+.obs-title {
+  font-size: 10px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: #9a7000; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 5px;
+}
+.obs-row { margin-bottom: 12px; }
+.obs-lbl { font-size: 11px; color: #7a6000; margin-bottom: 5px; font-weight: 400; }
+.obs-ta {
+  width: 100%; min-height: 60px;
+  background: white;
+  border: 1.5px solid #e8d070;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--ink); outline: none;
+  resize: none; line-height: 1.5;
+}
+.obs-ta:focus { border-color: #c8a000; }
+.obs-ta::placeholder { color: #c0aa60; font-style: italic; }
+
+/* reaction */
+.reactions { display: flex; gap: 6px; margin-top: 4px; }
+.r-btn {
+  flex: 1; padding: 8px 4px;
+  background: white;
+  border: 1.5px solid #e8d070;
+  border-radius: 10px; text-align: center;
+  cursor: pointer; font-size: 18px;
+  transition: all .15s; -webkit-tap-highlight-color: transparent;
+}
+.r-btn .r-lbl { font-size: 9px; color: #9a8040; margin-top: 2px; display: block; }
+.r-btn.on { border-color: var(--clay); background: #fff0e8; }
+
+/* ── BOTTOM BAR ── */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(250,250,247,.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex; gap: 8px;
+}
+.bb-save {
+  flex: 1;
+  background: var(--sage);
+  color: white;
+  border-radius: 12px; padding: 13px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px; font-weight: 700; text-align: center;
+  cursor: pointer; transition: all .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.bb-save:active { transform: scale(.98); }
+.bb-new {
+  background: var(--sand);
+  color: var(--muted);
+  border-radius: 12px; padding: 13px 14px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  white-space: nowrap;
+}
+.bb-sum {
+  background: var(--sand);
+  color: var(--muted);
+  border-radius: 12px; padding: 13px 14px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── RESUMEN ── */
+.resumen {
+  display: none;
+  position: fixed; inset: 0;
+  background: var(--white);
+  z-index: 200; overflow-y: auto;
+  animation: fade-up .28s cubic-bezier(.16,1,.3,1);
+}
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.resumen.open { display: block; }
+.rh {
+  background: var(--sage);
+  padding: 18px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+}
+.rh-title { font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:800; color:white; }
+.rh-close {
+  background:rgba(255,255,255,.2); color:white;
+  border-radius:8px; padding:6px 14px; font-size:12px; cursor:pointer;
+}
+.rb { padding: 16px; }
+.rb-num {
+  text-align:center;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:52px; font-weight:800; color:var(--ink); line-height:1;
+}
+.rb-numlbl { text-align:center; font-size:12px; color:var(--muted); margin-bottom:20px; }
+.re {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:14px; padding:14px 16px; margin-bottom:10px;
+}
+.re-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.re-name { font-family:'Bricolage Grotesque',sans-serif; font-size:14px; font-weight:700; color:var(--ink); }
+.re-emoji { font-size:18px; }
+.re-meta { font-size:11px; color:var(--muted); }
+.re-quote { font-size:12px; color:var(--muted); font-style:italic; margin-top:6px; line-height:1.4; }
+.re-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.re-tag {
+  background:var(--sand); border-radius:20px;
+  padding:3px 10px; font-size:10px; color:var(--muted);
+}
+
+.export-btn {
+  width:100%; background:var(--sand); border:1px solid var(--border);
+  border-radius:12px; padding:13px; text-align:center;
+  font-size:13px; color:var(--muted); cursor:pointer; margin-top:8px;
+}
+
+.spacer { height: 76px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="tb-left">
+    <div class="tb-logo">swap<span>in</span></div>
+    <div class="tb-sep"></div>
+    <div class="tb-tag">Guía presencial</div>
+  </div>
+  <div class="tb-count" id="tbCount">0 entrevistas</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-title">Entrevista <em>en persona</em></div>
+    <div style="font-size:12px; color:rgba(255,255,255,.4); font-weight:300; margin-top:4px;">Solo para el entrevistador · el encuestado no ve esta pantalla</div>
+    <div class="header-pills">
+      <div class="header-pill">⏱ 15–20 min</div>
+      <div class="header-pill">🚫 No menciones Swapin hasta el bloque 3</div>
+      <div class="header-pill">🎙 Tú conduces</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DATOS ── -->
+<div class="section-label">
+  <div class="sl-line"></div>
+  <div class="sl-text sl-ink">Datos</div>
+  <div class="sl-line"></div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-head-icon ch-sage">👤</div>
+    <div class="card-head-title">Entrevistado</div>
+    <div class="card-head-sub" id="dateDisplay"></div>
+  </div>
+  <div class="fields">
+    <div class="field">
+      <div class="field-label">Código / nombre</div>
+      <input class="field-input" id="f_nombre" placeholder="E01 o María" type="text">
+    </div>
+    <div class="field">
+      <div class="field-label">Edad</div>
+      <input class="field-input" id="f_edad" placeholder="28" type="number">
+    </div>
+    <div class="field">
+      <div class="field-label">Barrio</div>
+      <input class="field-input" id="f_barrio" placeholder="Gràcia" type="text">
+    </div>
+    <div class="field">
+      <div class="field-label">Contacto (opcional)</div>
+      <input class="field-input" id="f_contacto" placeholder="email o teléfono">
+    </div>
+    <div class="field full">
+      <div class="field-label">Perfil</div>
+      <div class="chips">
+        <div class="chip" onclick="tog(this)">🙋 Solo/a</div>
+        <div class="chip" onclick="tog(this)">👫 Pareja</div>
+        <div class="chip" onclick="tog(this)">👨‍👩‍👧 Familia</div>
+        <div class="chip" onclick="tog(this)">🏠 Compis</div>
+        <div class="chip" onclick="tog(this)">🎓 Estudiante</div>
+        <div class="chip" onclick="tog(this)">💼 Trabajador/a</div>
+        <div class="chip" onclick="tog(this)">🏃 Deportista</div>
+        <div class="chip" onclick="tog(this)">🌿 Perfil eco</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BLOQUE 1 ── -->
+<div class="section-label">
+  <div class="sl-line"></div>
+  <div class="sl-text sl-sage">① Calentamiento</div>
+  <div class="sl-line"></div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P1</div>
+    <div class="qcard-q">¿Cómo te organizas cuando necesitas algo que no tienes en casa?</div>
+  </div>
+  <div class="tip">💡 <strong>Intro:</strong> "Estoy investigando hábitos con objetos del día a día. No hay respuestas buenas ni malas."</div>
+  <div class="probes">
+    <div class="probe"><span class="probe-arr">↳</span>¿Cuándo fue la última vez? ¿Qué hiciste?</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Lo compraste, pediste prestado, o prescindiste?</div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Notas</div>
+    <textarea class="notes-ta" id="n1" placeholder="Sus palabras exactas…"></textarea>
+  </div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P2</div>
+    <div class="qcard-q">¿Tienes objetos en casa que casi no usas?</div>
+  </div>
+  <div class="tip">💡 <strong>Tono distendido:</strong> "Todo el mundo tiene alguno… yo tengo una tienda de campaña del 2018 sin usar."</div>
+  <div class="probes">
+    <div class="probe"><span class="probe-arr">↳</span>¿Cuáles? (que los nombre en voz alta)</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Has pensado en venderlos o regalarlos?</div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Objetos que mencione</div>
+    <textarea class="notes-ta" id="n2" placeholder="Lista los objetos — son datos clave…"></textarea>
+  </div>
+</div>
+
+<!-- ── BLOQUE 2 ── -->
+<div class="section-label">
+  <div class="sl-line"></div>
+  <div class="sl-text sl-clay">② El problema</div>
+  <div class="sl-line"></div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P3</div>
+    <div class="qcard-q">¿Alguna vez dejaste de hacer algo porque no tenías el equipo?</div>
+  </div>
+  <div class="tip">💡 <strong>Si dice sí, no pases.</strong> Profundiza en esa historia. La emoción que hay detrás es lo más valioso de toda la entrevista.</div>
+  <div class="probes">
+    <div class="probe"><span class="probe-arr">↳</span>¿Qué pasó? ¿Cómo te sentiste?</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Cuánto hubiera costado comprarlo?</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Lo intentaste resolver de otra forma?</div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Historia completa</div>
+    <textarea class="notes-ta" id="n3" placeholder="Describe la situación que cuenta…" style="min-height:88px;"></textarea>
+  </div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P4</div>
+    <div class="qcard-q">¿Qué necesitarías para prestar un objeto tuyo a un desconocido?</div>
+  </div>
+  <div class="tip">💡 <strong>Silencio después de preguntar.</strong> Lo que diga sin ayuda es lo que realmente le importa. No sugieras respuestas.</div>
+  <div class="probes">
+    <div class="probe"><span class="probe-arr">↳</span>¿Qué te preocuparía más?</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Hay algún objeto que nunca prestarías?</div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Barreras que mencione</div>
+    <textarea class="notes-ta" id="n4" placeholder="Sus miedos y condiciones en sus palabras…"></textarea>
+  </div>
+</div>
+
+<!-- ── BLOQUE 3 ── -->
+<div class="section-label">
+  <div class="sl-line"></div>
+  <div class="sl-text sl-ink">③ El concepto</div>
+  <div class="sl-line"></div>
+</div>
+
+<div class="concepto">
+  <div class="concepto-bar">
+    <div class="concepto-bar-title">📱 Muéstrale esto al entrevistado</div>
+    <div class="concepto-toggle" onclick="togConcepto()">Ver / Ocultar</div>
+  </div>
+  <div class="concepto-body" id="conceptoBody">
+    <div class="c-logo">swap<span>in</span></div>
+    <div class="c-tag">"Cada objeto tiene su experiencia, comparte la tuya."</div>
+    <div class="c-feat"><div class="c-dot"></div>Alquila objetos de personas de tu barrio: bici, carpa, tabla de surf, taladro…</div>
+    <div class="c-feat"><div class="c-dot"></div>Publica tus objetos y gana dinero cuando no los usas</div>
+    <div class="c-feat"><div class="c-dot"></div>Pago seguro, perfiles verificados, desde 5€/día</div>
+    <div class="c-feat"><div class="c-dot"></div>Comunidad local en Barcelona</div>
+  </div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P5</div>
+    <div class="qcard-q">¿Qué es lo primero que piensas al ver esto?</div>
+  </div>
+  <div class="tip">💡 <strong>No digas nada.</strong> Muéstrale la tarjeta y espera. La primera reacción sin filtro vale más que diez respuestas elaboradas.</div>
+  <div class="probes">
+    <div class="probe"><span class="probe-arr">↳</span>¿Lo usarías? ¿Para qué concretamente?</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Qué te generaría dudas?</div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Primera reacción literal</div>
+    <textarea class="notes-ta" id="n5" placeholder="Escribe exactamente lo primero que dijo…" style="min-height:80px;"></textarea>
+  </div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P6</div>
+    <div class="qcard-q">¿Cuánto pagarías por alquilar una bicicleta de un vecino por un día?</div>
+  </div>
+  <div class="tip">💡 Deja que diga un número antes de mostrar opciones.</div>
+  <div class="scale">
+    <div class="scale-row">
+      <div class="scale-btn" onclick="selScale(this,'p')">–5€</div>
+      <div class="scale-btn" onclick="selScale(this,'p')">5–10€</div>
+      <div class="scale-btn" onclick="selScale(this,'p')">10–15€</div>
+      <div class="scale-btn" onclick="selScale(this,'p')">+15€</div>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Número que dijo antes de ver opciones</div>
+    <textarea class="notes-ta" id="n6" placeholder="¿Qué dijo espontáneamente?" style="min-height:52px;"></textarea>
+  </div>
+</div>
+
+<!-- ── BLOQUE 4 ── -->
+<div class="section-label">
+  <div class="sl-line"></div>
+  <div class="sl-text sl-warn">④ Cierre</div>
+  <div class="sl-line"></div>
+</div>
+
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qcard-num">P7</div>
+    <div class="qcard-q">¿Qué le cambiarías o añadirías para que funcionara mejor?</div>
+  </div>
+  <div class="tip">💡 Pregunta de cierre, abierta. Aquí aparecen las mejores ideas. Anota todo sin filtrar.</div>
+  <div class="probes">
+    <div class="probe"><span class="probe-arr">↳</span>¿Hay algo que echarías en falta?</div>
+    <div class="probe"><span class="probe-arr">↳</span>¿Conoces a alguien que claramente lo usaría?</div>
+  </div>
+  <div class="notes">
+    <div class="notes-lbl">✏️ Ideas y sugerencias</div>
+    <textarea class="notes-ta" id="n7" placeholder="Ideas que aportó…" style="min-height:80px;"></textarea>
+  </div>
+</div>
+
+<!-- ── OBSERVACIONES ── -->
+<div class="section-label">
+  <div class="sl-line"></div>
+  <div class="sl-text sl-warn">🔍 Tus observaciones</div>
+  <div class="sl-line"></div>
+</div>
+
+<div class="obs">
+  <div class="obs-title">👁 Solo para ti</div>
+
+  <div class="obs-row">
+    <div class="obs-lbl">Reacción general al concepto</div>
+    <div class="reactions">
+      <div class="r-btn" onclick="selR(this)">🤩<span class="r-lbl">Encantado</span></div>
+      <div class="r-btn" onclick="selR(this)">🤔<span class="r-lbl">Interesado</span></div>
+      <div class="r-btn" onclick="selR(this)">😐<span class="r-lbl">Neutro</span></div>
+      <div class="r-btn" onclick="selR(this)">🙅<span class="r-lbl">Escéptico</span></div>
+    </div>
+  </div>
+
+  <div class="obs-row">
+    <div class="obs-lbl">Frase más memorable (literal)</div>
+    <textarea class="obs-ta" id="obs_frase" placeholder="La frase exacta que repetirías…"></textarea>
+  </div>
+
+  <div class="obs-row" style="margin-bottom:0;">
+    <div class="obs-lbl">Valoración global</div>
+    <div class="scale-row" style="margin-top:4px; gap:6px;">
+      <div class="scale-btn" onclick="selScale(this,'g')" style="height:38px; font-size:13px; background:white; border-color:#e8d070;">1</div>
+      <div class="scale-btn" onclick="selScale(this,'g')" style="height:38px; font-size:13px; background:white; border-color:#e8d070;">2</div>
+      <div class="scale-btn" onclick="selScale(this,'g')" style="height:38px; font-size:13px; background:white; border-color:#e8d070;">3</div>
+      <div class="scale-btn" onclick="selScale(this,'g')" style="height:38px; font-size:13px; background:white; border-color:#e8d070;">4</div>
+      <div class="scale-btn" onclick="selScale(this,'g')" style="height:38px; font-size:13px; background:white; border-color:#e8d070;">5</div>
+    </div>
+    <div class="scale-lbl" style="color:#9a8040;">
+      <span>Sin interés</span><span>Muy interesado</span>
+    </div>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <div class="bb-save" id="saveBtn" onclick="save()">💾 Guardar</div>
+  <div class="bb-new" onclick="newInt()">+ Nueva</div>
+  <div class="bb-sum" onclick="openRes()">📊 Resumen</div>
+</div>
+
+<!-- RESUMEN -->
+<div class="resumen" id="resPanel">
+  <div class="rh">
+    <div class="rh-title">📊 Resumen</div>
+    <div class="rh-close" onclick="closeRes()">Cerrar ✕</div>
+  </div>
+  <div class="rb">
+    <div class="rb-num" id="resNum">0</div>
+    <div class="rb-numlbl">entrevistas guardadas</div>
+    <div id="resEntries"></div>
+    <div class="export-btn" onclick="exportar()">📤 Exportar datos (copiar JSON)</div>
+  </div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem('sw_int') || '[]');
+let reaction = '', globalScore = '', priceScore = '';
+
+// date display
+const now = new Date();
+document.getElementById('dateDisplay').textContent =
+  now.toLocaleDateString('es-ES', {day:'2-digit', month:'short'}) + ' · ' +
+  now.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+
+function tog(el) { el.classList.toggle('on'); }
+function togConcepto() { document.getElementById('conceptoBody').classList.toggle('open'); }
+
+function selScale(el, group) {
+  el.closest('.scale-row').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  if(group === 'g') globalScore = el.textContent;
+  if(group === 'p') priceScore  = el.textContent;
+}
+
+function selR(el) {
+  el.closest('.reactions').querySelectorAll('.r-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  reaction = el.querySelector('.r-lbl').textContent;
+}
+
+function collect() {
+  const perfil = [...document.querySelectorAll('.chips .chip.on')].map(c => c.textContent.trim()).join(', ');
+  return {
+    id: Date.now(),
+    nombre:   document.getElementById('f_nombre').value,
+    edad:     document.getElementById('f_edad').value,
+    barrio:   document.getElementById('f_barrio').value,
+    contacto: document.getElementById('f_contacto').value,
+    perfil,
+    notas: {
+      n1: document.getElementById('n1').value,
+      n2: document.getElementById('n2').value,
+      n3: document.getElementById('n3').value,
+      n4: document.getElementById('n4').value,
+      n5: document.getElementById('n5').value,
+      n6: document.getElementById('n6').value,
+      n7: document.getElementById('n7').value,
+    },
+    precio:      priceScore,
+    reaccion:    reaction,
+    valoracion:  globalScore,
+    obs_frase:   document.getElementById('obs_frase').value,
+    fecha:       new Date().toISOString(),
+  };
+}
+
+function save() {
+  data.push(collect());
+  localStorage.setItem('sw_int', JSON.stringify(data));
+  updateCount();
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = '✅ Guardada';
+  btn.style.background = 'var(--sage-l)';
+  setTimeout(() => { btn.textContent = '💾 Guardar'; btn.style.background = 'var(--sage)'; }, 2000);
+}
+
+function newInt() {
+  if(!confirm('¿Nueva entrevista? Asegúrate de haber guardado la actual.')) return;
+  document.querySelectorAll('textarea, input[type=text], input[type=number]').forEach(e => e.value = '');
+  document.querySelectorAll('.chip.on, .scale-btn.on, .r-btn.on').forEach(e => e.classList.remove('on'));
+  reaction = ''; globalScore = ''; priceScore = '';
+  document.getElementById('conceptoBody').classList.remove('open');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function updateCount() {
+  document.getElementById('tbCount').textContent = data.length + ' entrevista' + (data.length !== 1 ? 's' : '');
+}
+
+function openRes() {
+  document.getElementById('resNum').textContent = data.length;
+  const c = document.getElementById('resEntries');
+  c.innerHTML = '';
+  if(!data.length) {
+    c.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 0;">Aún no hay entrevistas guardadas</div>';
+  } else {
+    const emap = {'Encantado':'🤩','Interesado':'🤔','Neutro':'😐','Escéptico':'🙅'};
+    [...data].reverse().forEach((iv, i) => {
+      const el = document.createElement('div');
+      el.className = 're';
+      const fecha = iv.fecha ? new Date(iv.fecha).toLocaleDateString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '—';
+      el.innerHTML = `
+        <div class="re-row">
+          <div>
+            <div class="re-name">${iv.nombre || 'Entrevistado ' + (data.length - i)}</div>
+            <div class="re-meta">${iv.barrio||'—'} · ${iv.edad ? iv.edad+'a' : '—'} · ${fecha}</div>
+          </div>
+          <div class="re-emoji">${emap[iv.reaccion]||'—'}</div>
+        </div>
+        ${iv.obs_frase ? `<div class="re-quote">"${iv.obs_frase}"</div>` : ''}
+        <div class="re-tags">
+          ${iv.precio ? `<span class="re-tag">💶 ${iv.precio}</span>` : ''}
+          ${iv.valoracion ? `<span class="re-tag">⭐ ${iv.valoracion}/5</span>` : ''}
+          ${iv.contacto ? `<span class="re-tag">📧 ${iv.contacto}</span>` : ''}
+        </div>`;
+      c.appendChild(el);
+    });
+  }
+  document.getElementById('resPanel').classList.add('open');
+}
+
+function closeRes() { document.getElementById('resPanel').classList.remove('open'); }
+
+function exportar() {
+  const text = JSON.stringify(data, null, 2);
+  navigator.clipboard.writeText(text)
+    .then(() => alert('✅ Copiado. Pégalo en Notion, Excel o un email.'))
+    .catch(() => prompt('Copia estos datos:', text));
+}
+
+updateCount();
+</script>
+</body>
+</html>
